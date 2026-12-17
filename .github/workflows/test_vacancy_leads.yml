@@ -21,13 +21,13 @@ jobs:
 
       - name: Extract vacancy leads
         run: |
-          python vacancy_lead_extractor.py \
+          python vacancy_lead_extractor_v2.py \
             --input data/employer_discovery_candidates.json \
-            --output data/vacancy_leads.json
+            --output data/individual_vacancy_leads.json
 
       - name: Save results
         uses: actions/upload-artifact@v4
         with:
           name: vacancy-leads-test
-          path: data/vacancy_leads.json
+          path: data/individual_vacancy_leads.json
           if-no-files-found: error
