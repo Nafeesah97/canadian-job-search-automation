@@ -31,14 +31,13 @@ jobs:
                    'month': today[:7], 'month_credits': 0}
           pathlib.Path('data/tavily_usage.json').write_text(json.dumps(state))
           PY
-      - name: Perform one live Tavily search
-        env:
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      - name: Test revised Tavily connector
         run: |
           python tavily_discovery_connector.py \
             --config config/job_sources.json \
-            --state data/tavily_usage.json \
-            --output data/employer_discovery_candidates.json
+            --ledger data/tavily_ledger.json \
+            --max-requests 6 \
+            --dry-run
       - name: Classify discovered sources
         run: |
           python classify_discoveries.py \
