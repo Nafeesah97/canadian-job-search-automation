@@ -35,4 +35,5 @@ jobs:
           name: vacancy-leads-test
           path: |
             data/individual_vacancy_leads.json
-            data/verification_queue.json          if-no-files-found: error
+            data/verification_queue.json
+          if-no-files-found: error
