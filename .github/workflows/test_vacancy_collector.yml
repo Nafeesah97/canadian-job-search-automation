@@ -45,11 +45,18 @@ jobs:
             --input data/classified_discoveries.json \
             --output data/vacancy_candidates.json \
             --max-pages 1
+      - name: Prepare alternative vacancy searches
+        run: |
+          python vacancy_fallback_queue.py \
+            --input data/vacancy_candidates.json \
+            --output data/fallback_queries.json
 
       - name: Save results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: vacancy-collector-test
-          path: data/vacancy_candidates.json
+          path: |
+            data/vacancy_candidates.json
+            data/fallback_queries.json
           if-no-files-found: warn
