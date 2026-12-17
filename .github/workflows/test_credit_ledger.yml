@@ -1,0 +1,30 @@
+name: Test Persistent Credit Ledger (No API Calls)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tavily-ledger-main
+  cancel-in-progress: false
+jobs:
+  ledger-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reserve one test credit (no API request)
+        run: python credit_ledger.py --config config/job_sources.json --ledger data/tavily_ledger.json --requests 1
+      - name: Persist ledger to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tavily_ledger.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Tavily test credit reservation"
+            git push origin HEAD:main
+          fi
