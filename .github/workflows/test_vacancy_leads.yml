@@ -24,10 +24,15 @@ jobs:
           python vacancy_lead_extractor_v2.py \
             --input data/employer_discovery_candidates.json \
             --output data/individual_vacancy_leads.json
-
+      - name: Prepare verification queue
+        run: |
+          python verification_queue.py \
+            --input data/individual_vacancy_leads.json \
+            --output data/verification_queue.json
       - name: Save results
         uses: actions/upload-artifact@v4
         with:
           name: vacancy-leads-test
-          path: data/individual_vacancy_leads.json
-          if-no-files-found: error
+          path: |
+            data/individual_vacancy_leads.json
+            data/verification_queue.json          if-no-files-found: error
