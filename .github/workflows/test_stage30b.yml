@@ -35,6 +35,13 @@ jobs:
           else
             python live_official_matching.py
           fi
+     
+      - name: Classify matching results
+        run: |
+          python stage30c_classifier.py \
+            --input data/live_matching_candidates.json \
+            --output data/stage30c_classified.json
+        
       - name: Upload candidate report
         uses: actions/upload-artifact@v4
         with:
@@ -42,4 +49,5 @@ jobs:
           path: |
             data/official_matching_tasks.json
             data/live_matching_candidates.json
+            data/stage30c_classified.json
           if-no-files-found: error
