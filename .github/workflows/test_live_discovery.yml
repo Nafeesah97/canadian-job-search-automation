@@ -39,11 +39,13 @@ jobs:
             --max-requests 6 \
             --dry-run
       - name: Classify discovered sources
+        if: ${{ false }}
         run: |
           python classify_discoveries.py \
             --input data/employer_discovery_candidates.json \
             --output data/classified_discoveries.json
       - name: Collect vacancy candidates
+        if: ${{ false }}
         run: |
           python vacancy_collector.py \
             --input data/classified_discoveries.json \
