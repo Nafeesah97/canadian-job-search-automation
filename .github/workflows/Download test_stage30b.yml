@@ -1,0 +1,45 @@
+name: Test Stage 30B Official Matching
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Spend up to 3 Tavily basic-search credits?'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: tavily-api-budget
+  cancel-in-progress: false
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Extract leads
+        run: python vacancy_lead_extractor_v2.py --input data/employer_discovery_candidates.json --output data/individual_vacancy_leads.json
+      - name: Prepare verification queue
+        run: python verification_queue.py --input data/individual_vacancy_leads.json --output data/verification_queue.json
+      - name: Prepare matching tasks
+        run: python official_employer_matching.py --input data/verification_queue.json --output data/official_matching_tasks.json
+      - name: Candidate search (dry run by default)
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          LIVE: ${{ inputs.live }}
+        run: |
+          if [ "$LIVE" = "true" ]; then
+            python live_official_matching.py --live --max-searches 3
+          else
+            python live_official_matching.py
+          fi
+      - name: Upload candidate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage30b-matching
+          path: |
+            data/official_matching_tasks.json
+            data/live_matching_candidates.json
+          if-no-files-found: error
