@@ -39,6 +39,12 @@ jobs:
             --config config/job_sources.json \
             --state data/tavily_usage.json \
             --output data/employer_discovery_candidates.json
+      - name: Classify discovered sources
+        run: |
+          python classify_discoveries.py \
+            --input data/employer_discovery_candidates.json \
+            --output data/classified_discoveries.json
+
       - name: Check output
         run: |
           python - <<'PY'
@@ -57,4 +63,5 @@ jobs:
           path: |
             data/tavily_usage.json
             data/employer_discovery_candidates.json
+            data/classified_discoveries.json
           if-no-files-found: warn
