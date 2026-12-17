@@ -1,0 +1,60 @@
+name: Test Live Employer Discovery (One Search)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare one-request test budget
+        run: |
+          python - <<'PY'
+          import datetime, json, pathlib
+          config = json.loads(pathlib.Path('config/job_sources.json').read_text())
+          settings = config['tavily']
+          assert settings['search_depth'] == 'basic', 'Test requires basic search'
+          assert int(settings['daily_search_limit']) >= 1
+          assert int(settings['monthly_credit_limit']) >= 1
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          pathlib.Path('data').mkdir(exist_ok=True)
+          state = {'day': today, 'day_requests': int(settings['daily_search_limit'])-1,
+                   'month': today[:7], 'month_credits': 0}
+          pathlib.Path('data/tavily_usage.json').write_text(json.dumps(state))
+          PY
+      - name: Perform one live Tavily search
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          python tavily_discovery_connector.py \
+            --config config/job_sources.json \
+            --state data/tavily_usage.json \
+            --output data/employer_discovery_candidates.json
+      - name: Check output
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          state=json.loads(pathlib.Path('data/tavily_usage.json').read_text())
+          results=pathlib.Path('data/employer_discovery_candidates.json')
+          assert results.exists(), 'No output; API request may have failed'
+          print('Live API request completed. Candidate URLs:', len(json.loads(results.read_text())))
+          print('Estimated test credits:', 1)
+          PY
+      - name: Save test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-test-results
+          path: |
+            data/tavily_usage.json
+            data/employer_discovery_candidates.json
+          if-no-files-found: warn
