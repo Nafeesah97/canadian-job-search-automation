@@ -176,5 +176,11 @@
     ],
     "distinguish_zero_results_from_failed_checks": true
   },
-  "operational_status": "CONFIGURATION_ONLY_NOT_CONNECTED_NOT_SCHEDULED"
+  "operational_status": "CONFIGURATION_ONLY_NOT_CONNECTED_NOT_SCHEDULED",
+   "tavily": {
+    "daily_search_limit": 30,
+    "monthly_credit_limit": 900,
+    "search_depth": "basic",
+    "stop_when_limit_reached": true
+  }
 }
