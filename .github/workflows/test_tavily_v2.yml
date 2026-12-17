@@ -1,0 +1,34 @@
+name: Test Tavily Connector V2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-connector:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Test credit limits
+        run: |
+          python tavily_discovery_connector_v2.py \
+            --config config/job_sources.json \
+            --ledger data/tavily_ledger.json \
+            --max-requests 6 \
+            --dry-run
+
+      - name: Confirm Python files compile
+        run: |
+          python -m py_compile \
+            credit_ledger.py \
+            tavily_discovery_connector_v2.py
