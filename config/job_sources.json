@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.0",
+  "purpose": "Employer-first, multi-channel Canadian vacancy discovery; all feeds start disabled until verified.",
+  "search_strategy": {
+    "model": "hybrid_employer_first",
+    "priority_order": [
+      "official_employer_careers_pages",
+      "small_and_local_employer_discovery",
+      "employer_linked_applicant_tracking_systems",
+      "regional_and_sector_job_boards",
+      "national_job_boards"
+    ],
+    "all_13_jurisdictions_daily_discovery": true,
+    "rotating_deep_search_is_additional": true,
+    "do_not_claim_exhaustiveness": true
+  },
+  "priority_jurisdictions": [
+    {
+      "code": "AB",
+      "level": "highest",
+      "focus": "Edmonton and Alberta-wide"
+    },
+    {
+      "code": "MB",
+      "level": "high"
+    },
+    {
+      "code": "SK",
+      "level": "high"
+    },
+    {
+      "code": "ON",
+      "level": "high"
+    },
+    {
+      "code": "BC",
+      "level": "high"
+    }
+  ],
+  "other_jurisdictions": [
+    "NB",
+    "NL",
+    "NS",
+    "NT",
+    "NU",
+    "PE",
+    "QC",
+    "YT"
+  ],
+  "employer_categories": {
+    "A": "government and public agencies",
+    "B": "health authorities, hospitals and laboratories",
+    "C": "universities and research organizations",
+    "D": "nonprofits, charities and community services",
+    "E": "private healthcare, research, technology and insurance",
+    "F": "non-licensed vision and eye-health support/research",
+    "G": "policy institutes, associations, funders and accreditation"
+  },
+  "employer_discovery": {
+    "required": true,
+    "include_small_local_rural_northern": true,
+    "directories": [
+      "municipal and regional organization directories",
+      "registered charity listings",
+      "nonprofit and community service directories",
+      "community health centre networks",
+      "research centres and institutes",
+      "professional associations",
+      "local healthcare and business directories"
+    ],
+    "record_fields": [
+      "employer_name",
+      "jurisdiction",
+      "municipality",
+      "category",
+      "official_website",
+      "official_careers_page",
+      "employer_linked_recruitment_url",
+      "ats_provider",
+      "verified_at",
+      "last_checked",
+      "check_status"
+    ],
+    "do_not_guess_website_or_ats_identifier": true
+  },
+  "official_employer_monitoring": {
+    "enabled_when_verified": true,
+    "method_preference": [
+      "official published read-only feed",
+      "employer-linked ATS public feed",
+      "permitted employer careers-page monitoring",
+      "manual verification queue"
+    ],
+    "respect_robots_terms_rate_limits": true,
+    "never_assume_no_vacancies_from_failed_check": true
+  },
+  "job_board_discovery": {
+    "sources": [
+      "Job Bank",
+      "LinkedIn",
+      "Indeed",
+      "CharityVillage",
+      "WorkInNonProfits.ca",
+      "university/hospital boards",
+      "provincial nonprofit/association boards",
+      "research/health sector boards"
+    ],
+    "purpose": "discovery and cross-checking, not automatic official verification"
+  },
+  "ats_provider_catalog": [
+    {
+      "provider": "greenhouse",
+      "method": "GET",
+      "endpoint_template": "https://boards-api.greenhouse.io/v1/boards/{verified_board_token}/jobs?content=true",
+      "identifier_required": "verified_board_token",
+      "reference": "https://docs.greenhouse.io/job-board"
+    },
+    {
+      "provider": "lever",
+      "method": "GET",
+      "endpoint_template": "https://api.lever.co/v0/postings/{verified_site_name}?mode=json",
+      "identifier_required": "verified_site_name",
+      "reference": "https://github.com/lever/postings-api/blob/master/README.md"
+    },
+    {
+      "provider": "smartrecruiters",
+      "method": "GET",
+      "endpoint_template": "https://api.smartrecruiters.com/v1/companies/{verified_company_identifier}/postings",
+      "identifier_required": "verified_company_identifier",
+      "reference": "https://developers.smartrecruiters.com/docs/endpoints"
+    }
+  ],
+  "enabled_sources": [],
+  "verified_employer_sources": [],
+  "source_record_template": {
+    "employer_name": null,
+    "jurisdiction": null,
+    "municipality": null,
+    "category": null,
+    "official_website": null,
+    "official_careers_page": null,
+    "recruitment_portal_url": null,
+    "provider": null,
+    "verified_feed_url": null,
+    "verified_at": null,
+    "last_checked": null,
+    "enabled": false,
+    "notes": "Only enable after confirming source belongs to employer."
+  },
+  "vacancy_policy": {
+    "verification_statuses": [
+      "DISCOVERED",
+      "VERIFIED_OPEN",
+      "CLOSED",
+      "UNKNOWN"
+    ],
+    "verified_open_requires_current_official_employer_evidence": true,
+    "check_eligibility_before_recommending": true,
+    "no_licensed_optometrist_roles": true,
+    "keep_unverified_in_followup_queue": true,
+    "record_original_url_and_timestamp": true,
+    "no_automatic_applications": true
+  },
+  "coverage_log": {
+    "record": [
+      "run_id",
+      "jurisdiction",
+      "employer_category",
+      "source",
+      "attempted_at",
+      "result",
+      "failure_reason",
+      "new_employers",
+      "discovered_vacancies",
+      "verified_open_vacancies"
+    ],
+    "distinguish_zero_results_from_failed_checks": true
+  },
+  "operational_status": "CONFIGURATION_ONLY_NOT_CONNECTED_NOT_SCHEDULED"
+}
