@@ -1,0 +1,53 @@
+name: Test Budgeted Live Search (One Request)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tavily-ledger-main
+  cancel-in-progress: false
+
+jobs:
+  budgeted-search:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run one budgeted search
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          python tavily_discovery_connector.py \
+            --config config/job_sources.json \
+            --ledger data/tavily_ledger.json \
+            --output data/employer_discovery_candidates.json \
+            --max-requests 1
+      - name: Save credit reservations and candidates to main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tavily_ledger.json data/employer_discovery_candidates.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Record budgeted discovery test"
+            git push origin HEAD:main
+          fi
+      - name: Upload review copy
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: budgeted-search-review
+          path: |
+            data/tavily_ledger.json
+            data/employer_discovery_candidates.json
+          if-no-files-found: warn
