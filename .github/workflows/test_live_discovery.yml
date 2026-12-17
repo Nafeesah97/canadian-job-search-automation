@@ -44,7 +44,12 @@ jobs:
           python classify_discoveries.py \
             --input data/employer_discovery_candidates.json \
             --output data/classified_discoveries.json
-
+      - name: Collect vacancy candidates
+        run: |
+          python vacancy_collector.py \
+            --input data/classified_discoveries.json \
+            --output data/vacancy_candidates.json \
+            --max-pages 3
       - name: Check output
         run: |
           python - <<'PY'
@@ -64,4 +69,5 @@ jobs:
             data/tavily_usage.json
             data/employer_discovery_candidates.json
             data/classified_discoveries.json
+            data/vacancy_candidates.json
           if-no-files-found: warn
