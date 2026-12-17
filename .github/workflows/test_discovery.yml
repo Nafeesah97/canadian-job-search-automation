@@ -1,0 +1,26 @@
+name: Test Employer Discovery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-discovery:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Test discovery configuration
+        run: |
+          python tavily_discovery_connector.py \
+            --config config/job_sources.json \
+            --dry-run
