@@ -1,0 +1,55 @@
+name: Test Vacancy Collector
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-vacancies:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Prepare employer source
+        run: |
+          mkdir -p data
+          python - <<'PY'
+          import json
+
+          sources = [
+              {
+                  "source_type": "POSSIBLE_OFFICIAL_CAREERS_PAGE",
+                  "title": "Alberta Health Services Careers",
+                  "url": "https://careers.albertahealthservices.ca/jobs/552506/other-jobs-matching/location-and-category",
+                  "region_query": "Alberta",
+                  "review_status": "UNVERIFIED"
+              }
+          ]
+
+          with open("data/classified_discoveries.json", "w") as f:
+              json.dump(sources, f, indent=2)
+          PY
+
+      - name: Collect vacancies
+        run: |
+          python vacancy_collector.py \
+            --input data/classified_discoveries.json \
+            --output data/vacancy_candidates.json \
+            --max-pages 1
+
+      - name: Save results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vacancy-collector-test
+          path: data/vacancy_candidates.json
+          if-no-files-found: warn
