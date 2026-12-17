@@ -1,0 +1,368 @@
+{
+  "schema_version": "2.0",
+  "automation_name": "Daily Canadian Job Search Researcher",
+  "schedule": {
+    "timezone": "America/Edmonton",
+    "local_time": "08:00",
+    "frequency": "daily",
+    "days": "all",
+    "enabled": false,
+    "note": "Scheduling must be activated separately in GitHub Actions; not yet active."
+  },
+  "candidate": {
+    "education": [
+      {
+        "degree": "Master of Public Health",
+        "institution": "University of Alberta",
+        "completed": "2026-08",
+        "focus": [
+          "Epidemiology",
+          "Applied Biostatistics",
+          "Communicable Diseases"
+        ]
+      },
+      {
+        "degree": "Doctor of Optometry",
+        "institution": "University of Ilorin, Nigeria"
+      }
+    ],
+    "experience": [
+      {
+        "role": "Optometry practice",
+        "duration": "approximately 1.5 years",
+        "details": [
+          "clinical eye care",
+          "patient service",
+          "healthcare records",
+          "practice and management"
+        ]
+      },
+      {
+        "role": "Alberta Government OHS Division practicum",
+        "period": "2026-05 to 2026-08",
+        "details": [
+          "small-business OHS awareness",
+          "violence/harassment prevention",
+          "survey of 420 businesses",
+          "Excel/SPSS",
+          "data-quality checks",
+          "chi-square",
+          "odds ratios",
+          "regression",
+          "thematic analysis",
+          "jurisdictional scan",
+          "stakeholder engagement"
+        ]
+      },
+      {
+        "role": "Population health analyst",
+        "employer": "State Specialist Hospital, Nigeria",
+        "duration": "1.5 years",
+        "details": [
+          "reportable disease data across multiple facilities",
+          "approximately 10,000 hospital disease records",
+          "discrepancy resolution",
+          "data crosswalks/SOPs",
+          "age-standardised rates",
+          "confidence intervals",
+          "SQL",
+          "R",
+          "Stata"
+        ]
+      },
+      {
+        "role": "Research assistant",
+        "employer": "University of Alberta",
+        "period": "2026-09 to present",
+        "details": [
+          "systematic review of algorithms for diagnosis of hemoglobinopathy in pregnant women in US and Canada",
+          "title/abstract screening",
+          "PRISMA/Covidence-related processes"
+        ],
+        "do_not_claim": [
+          "full-text screening completed"
+        ]
+      }
+    ],
+    "skills": [
+      "Excel",
+      "Power Query",
+      "SPSS",
+      "R",
+      "Stata",
+      "SQL",
+      "Power BI",
+      "Tableau",
+      "statistical analysis",
+      "data quality",
+      "research methods",
+      "evidence synthesis",
+      "survey analysis",
+      "reporting",
+      "stakeholder communication"
+    ],
+    "training": [
+      "TCPS2 CORE",
+      "GCP Social & Behavioral",
+      "Google Data Analytics",
+      "public-sector/privacy training"
+    ],
+    "assessment_rules": [
+      "Count relevant Nigerian and Canadian experience",
+      "Do not assume expert proficiency",
+      "Do not assume Canadian optometry registration",
+      "Do not assume work authorization or French proficiency"
+    ],
+    "unknowns_to_confirm": [
+      "Canadian work authorization",
+      "French-language proficiency",
+      "relocation constraints beyond stated preferences"
+    ]
+  },
+  "search_fields": [
+    "epidemiology, public health, surveillance, infectious disease, population health, prevention",
+    "health analytics, biostatistics, informatics, decision support, data quality, BI",
+    "clinical and health research, evidence synthesis, research operations, knowledge translation",
+    "programme evaluation, MEL, impact, quality improvement, implementation science",
+    "health policy, government analysis, OHS, health planning and regulation",
+    "non-licensed optometry/ophthalmology assistance, technician, coordination and research",
+    "vision and eye health, vision screening, preventable blindness",
+    "healthcare and community programme coordination, implementation and operations",
+    "health economics, HTA, economic evaluation and outcomes research",
+    "health systems and services research, access, performance and planning",
+    "adjacent research administration, ethics support, data stewardship, social impact, grants, accreditation, privacy, benefits/claims, community-service evaluation and implementation roles"
+  ],
+  "employer_categories": {
+    "A": "governments, agencies, regulators, public health units",
+    "B": "health authorities, hospitals, labs, public healthcare",
+    "C": "universities, academic hospitals, research institutes",
+    "D": "local and national nonprofits, charities, foundations, community health and social services",
+    "E": "private healthcare, insurance, biotech, CROs, health tech, consulting",
+    "F": "eye-health organizations and non-licensed clinic/research support",
+    "G": "think tanks, associations, accreditation bodies, funders"
+  },
+  "geography": {
+    "all_jurisdictions": [
+      "AB",
+      "BC",
+      "MB",
+      "NB",
+      "NL",
+      "NS",
+      "NT",
+      "NU",
+      "ON",
+      "PE",
+      "QC",
+      "SK",
+      "YT"
+    ],
+    "priority": [
+      "Edmonton",
+      "Alberta",
+      "Manitoba",
+      "Saskatchewan",
+      "Ontario",
+      "British Columbia"
+    ],
+    "include_major_secondary_rural_northern_municipalities": true,
+    "relocation_possible": true,
+    "remote_only_if_canada_eligibility_confirmed": true,
+    "never_infer_work_arrangement": true
+  },
+  "alberta_portal_seeds": [
+    "Government of Alberta",
+    "Alberta Health Services",
+    "Alberta Precision Laboratories",
+    "Primary Care Alberta",
+    "Acute Care Alberta",
+    "Recovery Alberta",
+    "Assisted Living Alberta",
+    "Covenant Health",
+    "Cancer Care Alberta",
+    "Emergency Health Services Alberta",
+    "CapitalCare",
+    "continuing care and community health",
+    "universities",
+    "municipalities",
+    "local nonprofits",
+    "private healthcare"
+  ],
+  "discovery": {
+    "channels": [
+      "official employer portals",
+      "Job Bank",
+      "LinkedIn",
+      "Indeed",
+      "CharityVillage",
+      "WorkInNonProfits.ca",
+      "university and hospital boards",
+      "regional nonprofit and association boards",
+      "research/health sector boards",
+      "municipal and community directories",
+      "CRA charity listings",
+      "local business and health provider directories",
+      "recruitment platforms linked by employers"
+    ],
+    "ats_families_to_discover": [
+      "Workday",
+      "Taleo",
+      "iCIMS",
+      "Greenhouse",
+      "Lever",
+      "SmartRecruiters",
+      "BambooHR",
+      "ADP"
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "search_by_responsibilities": true,
+    "discover_small_local_employers": true,
+    "maintain_employer_directory": true,
+    "nationwide_daily_discovery": true,
+    "deep_search_rotation": {
+      "Monday": "Edmonton and Northern Alberta",
+      "Tuesday": "Calgary, Central and Southern Alberta",
+      "Wednesday": "Manitoba",
+      "Thursday": "Saskatchewan",
+      "Friday": "Ontario and Quebec",
+      "Saturday": "British Columbia and Atlantic Canada",
+      "Sunday": "Territories, remote roles and missed employers"
+    },
+    "rotation_is_additional_not_exclusive": true,
+    "respect_access_restrictions": true
+  },
+  "employment": {
+    "highest_priority": "permanent full-time",
+    "include": "attractive full-time term/contract",
+    "part_time": "exceptional only, with justification",
+    "exclude": [
+      "casual",
+      "very short-term",
+      "routine part-time"
+    ],
+    "salary_floor": null,
+    "relocation_assessment": "weigh family stress, cost and career value"
+  },
+  "eligibility": {
+    "exclude_any_role_requiring_canadian_optometry_licence": true,
+    "check_essential": [
+      "licence/registration",
+      "education",
+      "experience years",
+      "certifications",
+      "security clearance",
+      "language",
+      "work authorization"
+    ],
+    "distinguish_essential_preferred": true,
+    "unknown_essential_cannot_be_APPLY": true,
+    "do_not_reject_for_preferred_gap_alone": true
+  },
+  "verification": {
+    "statuses": [
+      "VERIFIED_OPEN",
+      "DISCOVERED",
+      "CLOSED",
+      "UNKNOWN"
+    ],
+    "count_only_verified_open": true,
+    "official_posting_required_for_verified": true,
+    "record": [
+      "title",
+      "employer",
+      "actual employing organization",
+      "location",
+      "work arrangement",
+      "employment type",
+      "contract duration",
+      "salary",
+      "posting date",
+      "closing date",
+      "requisition ID",
+      "official URL",
+      "essential and preferred requirements",
+      "verification timestamp"
+    ],
+    "never_invent_missing_fields": true,
+    "queue_unverified_for_recheck": true
+  },
+  "scoring": {
+    "max": 100,
+    "weights": {
+      "duties_and_skills": 35,
+      "relevant_experience": 25,
+      "education": 15,
+      "eligibility": 15,
+      "employment_and_location_preferences": 10
+    },
+    "classes": [
+      "APPLY",
+      "CONSIDER",
+      "STRETCH",
+      "SKIP"
+    ],
+    "rules": {
+      "APPLY": "strong fit, no known unmet essential requirement",
+      "CONSIDER": "plausible fit with material uncertainty/gap",
+      "STRETCH": "realistic progression, explicitly explain gaps",
+      "SKIP": "ineligible or materially unsuitable; omit from recommendations"
+    },
+    "score_is_not_hiring_probability": true
+  },
+  "report": {
+    "sections": [
+      "A Best matches: APPLY",
+      "B Other opportunities: CONSIDER",
+      "C Realistic stretch opportunities"
+    ],
+    "rank_by_fit": true,
+    "count_new_verified": true,
+    "include_province_and_employer_category_coverage": true,
+    "include_unverified_queue_separately_if_useful": true,
+    "say_zero_when_no_new_verified": true,
+    "report_failures_separately_from_zero": true
+  },
+  "tracking": {
+    "dedupe_keys": [
+      "employer",
+      "title",
+      "location",
+      "requisition ID",
+      "canonical URL"
+    ],
+    "relist_only_for_material_update": true,
+    "application_history": [
+      {
+        "employer": "Public Health Ontario",
+        "title": "Laboratory Surveillance Data Analyst",
+        "status": "APPLIED_AWAITING_OUTCOME",
+        "note": "Do not recommend applying again"
+      }
+    ],
+    "excluded_opportunities": [
+      {
+        "employer": "VLRC",
+        "title": "Ophthalmic Assistant",
+        "reason": "User declined due to relocation stress"
+      }
+    ]
+  },
+  "storage_plan": {
+    "employer_directory": "data/employers.json or database table",
+    "vacancies": "data/jobs.db",
+    "coverage_log": "data/coverage.json or database table",
+    "original_prompt": "config/master_prompt.md",
+    "schedule_definition": ".github/workflows/daily.yml"
+  },
+  "safety": {
+    "research_only": true,
+    "never_apply_or_contact_employers": true,
+    "never_create_accounts_or_submit_personal_information": true,
+    "record_failed_runs": true,
+    "retry_temporary_errors": true,
+    "never_claim_exhaustive_coverage": true
+  }
+}
