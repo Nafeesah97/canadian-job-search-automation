@@ -1,0 +1,33 @@
+name: Test Vacancy Lead Extraction
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-leads:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Extract vacancy leads
+        run: |
+          python vacancy_lead_extractor.py \
+            --input data/employer_discovery_candidates.json \
+            --output data/vacancy_leads.json
+
+      - name: Save results
+        uses: actions/upload-artifact@v4
+        with:
+          name: vacancy-leads-test
+          path: data/vacancy_leads.json
+          if-no-files-found: error
